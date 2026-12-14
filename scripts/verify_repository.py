@@ -123,7 +123,7 @@ def main() -> int:
             text = fp.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
             continue
-        if p.startswith(RUNTIME_PREFIXES) and ENV_PATH_PATTERN.search(text):
+        if p != "scripts/verify_repository.py" and p.startswith(RUNTIME_PREFIXES) and ENV_PATH_PATTERN.search(text):
             path_hits.append(p)
         if p != "scripts/verify_repository.py" and any(pt.search(text) for pt in SECRET_PATTERNS):
             secret_hits.append(p)
