@@ -20,7 +20,8 @@ dist-ssr/
 
 # Datasets, model checkpoints, and uploaded patient/test images (never commit)
 datasets/
-data/
+data/*
+!data/README.md
 uploads/
 apps/api/model/*.pth
 *.pt
@@ -43,3 +44,10 @@ test-results/
 .turbo/
 *.log
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.coverage
+htmlcov/
+*.egg-info/
+.mypy_cache/

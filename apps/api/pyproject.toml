@@ -46,6 +46,7 @@ torchvision = { index = "pytorch-cpu" }
 testpaths = ["tests"]
 pythonpath = ["src", "."]
 addopts = "-q"
+markers = ["real_model: requires the real best_model.pth checkpoint (local only)"]
 
 [tool.ruff]
 line-length = 100

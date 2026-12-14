@@ -1,0 +1,114 @@
+{
+  "artifact": "best_model.pth",
+  "ccs_path": "08_final_model/best_model.pth",
+  "original_source_path": "dataset ccs/08_model_training/checkpoints/best_model.pth",
+  "copied_from": "08_model_training/checkpoints/best_model.pth",
+  "copy_method": "Google Drive server-side copy (byte-exact, no re-upload)",
+  "file_size_bytes": 41720277,
+  "sha256": "fb31649387dcaf56cad9d8a9f007febcc786e24a299d8714fd3e78ae680cce0a",
+  "sha256_verification": {
+    "method": "the three _transfer parts (18,874,368 + 18,874,368 + 3,971,541 bytes) were downloaded, concatenated and hashed",
+    "reassembled_size_bytes": 41720277,
+    "reassembled_sha256": "fb31649387dcaf56cad9d8a9f007febcc786e24a299d8714fd3e78ae680cce0a",
+    "direct_hash_of_copy": "not computable here: the Drive download action caps at 26,214,400 bytes and this file is 41,720,277 bytes; the copy's size matches and its content prefix is identical to the original's"
+  },
+  "checkpoint_kind": "trained",
+  "is_smoke_test": false,
+  "trained_on_full_training_split": true,
+  "created_at": "2026-12-13T21:47:35+00:00",
+  "architecture": {
+    "name": "efficientnet_b0",
+    "pretrained": "IMAGENET1K_V1",
+    "dropout": 0.2,
+    "num_classes": 5,
+    "input_size": [
+      3,
+      224,
+      224
+    ]
+  },
+  "class_names": [
+    "No_DR",
+    "Mild",
+    "Moderate",
+    "Severe",
+    "Proliferate_DR"
+  ],
+  "class_mapping_file": "08_final_model/CLASS_MAPPING.json",
+  "stage": "stage_b_fine_tuning",
+  "stage_config": {
+    "key": "stage_b",
+    "epochs": 15,
+    "freeze_backbone": false,
+    "unfreeze_blocks": 3,
+    "head_lr": 0.0001,
+    "backbone_lr": 1e-05,
+    "weight_decay": 0.0001
+  },
+  "epoch": 19,
+  "best_epoch": 19,
+  "best_metric": {
+    "name": "val_macro_f1",
+    "value": 0.5725080574826903
+  },
+  "selection": {
+    "selected_from": "stage_b_best.pth",
+    "selected_stage": "stage_b_fine_tuning",
+    "selection_epoch": 19,
+    "selected_at": "2026-12-13T21:49:57Z"
+  },
+  "num_parameters": {
+    "total": 4013953,
+    "trainable": 3162145,
+    "frozen": 851808
+  },
+  "training_config_summary": {
+    "seed": 42,
+    "deterministic": true,
+    "batch_size": 32,
+    "num_workers": 2,
+    "mixed_precision": true,
+    "amp_dtype": "float16",
+    "grad_clip_norm": 1.0
+  },
+  "manifest_hash": "14c401ab0a7089fb45a479578dd842efea398de0ede3d312fad3e541f57bb4a5",
+  "manifest_files": [
+    "train_manifest.csv",
+    "validation_manifest.csv",
+    "test_manifest.csv",
+    "external_test_manifest.csv"
+  ],
+  "calibration": {
+    "temperature": 0.913459573100287,
+    "fitted_on": "validation split (521 samples)",
+    "file": "06_model_training/calibration/temperature.json"
+  },
+  "review_policy": {
+    "confidence_threshold": 0.4,
+    "entropy_threshold": 0.45,
+    "file": "07_cognitive_intelligence/configs/review_policy.yaml",
+    "status": "experimental_not_clinical"
+  },
+  "gradcam_target": "features[-1]",
+  "official_metrics": {
+    "internal_test": {
+      "n": 521,
+      "accuracy": 0.7678,
+      "correct": 400,
+      "precision": "float32",
+      "temperature_applied": 0.9135
+    },
+    "external_idrid": {
+      "n": 516,
+      "accuracy": 0.4535,
+      "correct": 234
+    }
+  },
+  "superseded": {
+    "value": 0.7639,
+    "reason": "Phase 04 float16 CUDA measurement of the same checkpoint",
+    "documented_in": "09_reports/final/RetinaCog_Phase04_Summary_Report_ERRATUM.pdf"
+  },
+  "intended_use": "AI315 course project; research and demonstration only. Not a medical device.",
+  "provenance": "metadata read directly from the checkpoint's own pickle (format_version retinacog-phase03-1) on 14 December 2026"
+}

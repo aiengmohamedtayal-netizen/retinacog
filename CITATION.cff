@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "RetinaCog: Experimental Retinal Fundus Diabetic-Retinopathy Severity Analysis"
+type: software
+version: 0.6.0
+license: MIT
+repository-code: "https://github.com/aiengmohamedtayal-netizen/retinacog"
+authors:
+  - name: "RetinaCog contributors"
+abstract: >-
+  Academic, non-clinical research prototype (AI315 — Computational Cognitive Science)
+  that estimates one of five diabetic-retinopathy severity classes from retinal fundus
+  images using an EfficientNet-B0 classifier with temperature calibration, uncertainty
+  estimation, a human-review policy and Grad-CAM explanations.
+keywords:
+  - diabetic retinopathy
+  - EfficientNet-B0
+  - Grad-CAM
+  - uncertainty
+  - cognitive science

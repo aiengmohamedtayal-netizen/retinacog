@@ -27,7 +27,7 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(
         env_prefix="RETINACOG_",
-        env_file=".env",
+        env_file=str(API_ROOT / ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
     )
@@ -77,6 +77,13 @@ class Settings(BaseSettings):
         if not math.isfinite(value) or not (0.0 <= value <= 1.0):
             raise ValueError("Threshold must be finite and within [0.0, 1.0]")
         return float(value)
+
+    @field_validator("model_path")
+    @classmethod
+    def resolve_model_path(cls, value: Path) -> Path:
+        """Resolve relative paths against apps/api so cwd never matters."""
+        expanded = value.expanduser()
+        return expanded if expanded.is_absolute() else (API_ROOT / expanded).resolve()
 
     @model_validator(mode="after")
     def validate_production_cors(self) -> Settings:

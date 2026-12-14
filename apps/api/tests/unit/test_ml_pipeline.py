@@ -47,10 +47,7 @@ from retinacog_api.ml.review_policy import evaluate_review_policy
 from retinacog_api.ml.uncertainty import confidence, normalized_entropy
 from retinacog_api.services.image_service import ImageService, ImageUploadError
 
-PHASE02_SRC_DIR = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "652613c7-7d14-467e-b1fc-575fe12b2714/scratch/drive_artifacts/repo_ready/src/phase02"
-)
+PHASE02_SRC_DIR = Path(__file__).resolve().parents[4] / "ml" / "reference" / "phase02"
 
 
 def _valid_checkpoint_dict() -> dict[str, object]:

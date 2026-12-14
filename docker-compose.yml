@@ -1,0 +1,43 @@
+services:
+  api:
+    build:
+      context: ./apps/api
+    image: retinacog-api:local
+    ports:
+      - "8000:8000"
+    environment:
+      RETINACOG_ENV: development
+      RETINACOG_HOST: 0.0.0.0
+      RETINACOG_MODEL_PATH: /app/model/best_model.pth
+      RETINACOG_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    env_file:
+      - path: ./apps/api/.env
+        required: false
+    volumes:
+      # The checkpoint is NEVER baked into the image. Place best_model.pth in apps/api/model/ first.
+      - ./apps/api/model:/app/model:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        # URL used by the BROWSER (host machine), not by the container.
+        VITE_API_BASE_URL: http://localhost:8000
+    image: retinacog-web:local
+    ports:
+      - "5173:80"
+    depends_on:
+      api:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5

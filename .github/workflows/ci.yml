@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Runs on every push/PR. The real checkpoint (best_model.pth) is NOT available in CI;
+  # backend tests use a synthetic checkpoint. This job never claims real-model validation.
+  lightweight-ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Frontend install
+        run: pnpm install --frozen-lockfile
+      - name: Frontend typecheck
+        run: pnpm --filter @retinacog/web typecheck
+      - name: Frontend lint
+        run: pnpm --filter @retinacog/web lint
+      - name: Frontend unit tests
+        run: pnpm --filter @retinacog/web test
+      - name: Frontend build
+        run: pnpm --filter @retinacog/web build
+
+      - uses: astral-sh/setup-uv@v5
+      - name: Backend install
+        working-directory: apps/api
+        run: uv sync --frozen
+      - name: Backend lint
+        working-directory: apps/api
+        run: uv run ruff check .
+      - name: Backend unit / integration / contract tests (synthetic checkpoint)
+        working-directory: apps/api
+        run: uv run pytest -v
+
+      - name: OpenAPI parity check
+        working-directory: apps/api
+        run: |
+          uv run python - <<'PY'
+          import json, pathlib
+          from retinacog_api.app_factory import create_app
+          live = create_app().openapi()
+          saved = json.loads(pathlib.Path("../../docs/api/openapi.json").read_text())
+          assert live["paths"].keys() == saved["paths"].keys(), "OpenAPI paths drifted"
+          print("OpenAPI paths match:", sorted(live["paths"]))
+          PY
+
+      - name: Repository verification (structure, forbidden artifacts, secrets, paths, history)
+        run: python3 scripts/verify_repository.py --history
+
+      - name: Playwright browsers
+        run: pnpm --filter @retinacog/web exec playwright install --with-deps chromium
+      - name: Frontend E2E (mock mode)
+        run: pnpm --filter @retinacog/web test:e2e
+
+  docker-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build images (no model baked in)
+        run: docker compose build
+
+  # NOTE: `real-model-local` is intentionally NOT executed in GitHub Actions because the
+  # checkpoint is stored on Google Drive, not Git. Run it locally after placing the model:
+  #   pnpm verify:model && cd apps/api && uv run pytest -m real_model
+  # See docs/handoff/MODEL_SETUP.md.
