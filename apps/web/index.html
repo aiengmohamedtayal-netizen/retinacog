@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>RetinaCog — منصة أكاديمية تجريبية لتحليل صور قاع العين</title>
+    <meta
+      name="description"
+      content="RetinaCog: واجهة أكاديمية تجريبية ضمن مقرر AI315 — Computational Cognitive Science لتحليل صور قاع العين وتقدير درجات اعتلال الشبكية السكري مع مقاييس عدم اليقين وخرائط Grad-CAM."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var key = "retinacog-theme";
+          var stored = window.localStorage.getItem(key);
+          var mode = stored === "light" || stored === "dark" || stored === "system" ? stored : "dark";
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var resolved = mode === "system" ? (prefersDark ? "dark" : "light") : mode;
+          var root = document.documentElement;
+          root.classList.remove("dark", "light");
+          root.classList.add(resolved);
+          root.dataset.themeMode = mode;
+          root.style.colorScheme = resolved;
+        } catch (_err) {
+          document.documentElement.classList.add("dark");
+          document.documentElement.style.colorScheme = "dark";
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-background text-foreground antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
