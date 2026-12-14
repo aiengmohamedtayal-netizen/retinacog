@@ -1,5 +1,11 @@
-# Dependencies & build outputs
+# Dependencies & virtual environments
 node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Build outputs
 dist/
 dist-ssr/
 *.tsbuildinfo
@@ -16,6 +22,7 @@ dist-ssr/
 datasets/
 data/
 uploads/
+apps/api/model/*.pth
 *.pt
 *.pth
 *.ckpt
@@ -28,6 +35,8 @@ uploads/
 coverage/
 playwright-report/
 test-results/
+.pytest_cache/
+.ruff_cache/
 .vite/
 .cache/
 .eslintcache
