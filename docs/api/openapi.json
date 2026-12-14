@@ -1,0 +1,812 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RetinaCog API",
+    "description": "Experimental academic API for retinal fundus image classification using frozen EfficientNet-B0, temperature scaling, normalized entropy, Human-in-the-Loop review policy, and Grad-CAM explainability. Not clinically validated.",
+    "version": "0.6.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Liveness probe",
+        "description": "Liveness check: succeeds as soon as the FastAPI process is serving HTTP.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Readiness probe",
+        "description": "Readiness check: verifies model, hash, class mapping, preprocessing, calibration, and Grad-CAM.",
+        "operationId": "ready_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/model": {
+      "get": {
+        "tags": [
+          "model"
+        ],
+        "summary": "Verified model metadata",
+        "description": "Return frozen EfficientNet-B0 metadata, thresholds, and verified benchmark disclaimers.",
+        "operationId": "get_model_info_api_v1_model_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelInfoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyze": {
+      "post": {
+        "tags": [
+          "analysis"
+        ],
+        "summary": "Analyze retinal fundus image (experimental)",
+        "description": "Run deterministic preprocessing, frozen inference, uncertainty, review policy, and Grad-CAM.",
+        "operationId": "analyze_image_api_v1_analyze_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_analyze_image_api_v1_analyze_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalysisResponse": {
+        "properties": {
+          "analysisId": {
+            "type": "string",
+            "title": "Analysisid"
+          },
+          "predictedClassIndex": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Predictedclassindex"
+          },
+          "predictedClassName": {
+            "type": "string",
+            "title": "Predictedclassname"
+          },
+          "predictedClassDisplayName": {
+            "type": "string",
+            "title": "Predictedclassdisplayname"
+          },
+          "logits": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 5,
+            "title": "Logits"
+          },
+          "rawProbabilities": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 5,
+            "title": "Rawprobabilities"
+          },
+          "calibratedProbabilities": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 5,
+            "title": "Calibratedprobabilities"
+          },
+          "calibrationApplied": {
+            "type": "boolean",
+            "title": "Calibrationapplied"
+          },
+          "calibrationStatus": {
+            "type": "string",
+            "title": "Calibrationstatus"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "normalizedEntropy": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Normalizedentropy"
+          },
+          "reviewRequired": {
+            "type": "boolean",
+            "title": "Reviewrequired"
+          },
+          "reviewReasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reviewreasons"
+          },
+          "reviewStatus": {
+            "type": "string",
+            "title": "Reviewstatus"
+          },
+          "confidenceThreshold": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidencethreshold"
+          },
+          "entropyThreshold": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Entropythreshold"
+          },
+          "gradcamTargetClass": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Gradcamtargetclass"
+          },
+          "gradcamTargetLayer": {
+            "type": "string",
+            "title": "Gradcamtargetlayer"
+          },
+          "explanationAvailable": {
+            "type": "boolean",
+            "title": "Explanationavailable"
+          },
+          "originalImageUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Originalimageurl"
+          },
+          "gradcamHeatmapUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gradcamheatmapurl"
+          },
+          "gradcamOverlayUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gradcamoverlayurl"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "modelVersion": {
+            "type": "string",
+            "title": "Modelversion"
+          },
+          "checkpointHash": {
+            "type": "string",
+            "title": "Checkpointhash"
+          },
+          "preprocessingVersion": {
+            "type": "string",
+            "title": "Preprocessingversion"
+          },
+          "calibrationTemperature": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calibrationtemperature"
+          },
+          "device": {
+            "type": "string",
+            "title": "Device"
+          },
+          "precision": {
+            "type": "string",
+            "title": "Precision"
+          },
+          "processingTimeMs": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Processingtimems"
+          }
+        },
+        "type": "object",
+        "required": [
+          "analysisId",
+          "predictedClassIndex",
+          "predictedClassName",
+          "predictedClassDisplayName",
+          "logits",
+          "rawProbabilities",
+          "calibratedProbabilities",
+          "calibrationApplied",
+          "calibrationStatus",
+          "confidence",
+          "normalizedEntropy",
+          "reviewRequired",
+          "reviewReasons",
+          "reviewStatus",
+          "confidenceThreshold",
+          "entropyThreshold",
+          "gradcamTargetClass",
+          "gradcamTargetLayer",
+          "explanationAvailable",
+          "warnings",
+          "modelVersion",
+          "checkpointHash",
+          "preprocessingVersion",
+          "device",
+          "precision",
+          "processingTimeMs"
+        ],
+        "title": "AnalysisResponse"
+      },
+      "Body_analyze_image_api_v1_analyze_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "description": "Retinal image file (image/jpeg or image/png)"
+          },
+          "gradcam_target_class": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gradcam Target Class",
+            "description": "Optional Grad-CAM target class index in 0..4 (defaults to predicted class)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_analyze_image_api_v1_analyze_post"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "requestId": {
+            "type": "string",
+            "title": "Requestid"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Details",
+            "default": {}
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "version"
+        ],
+        "title": "HealthResponse"
+      },
+      "ModelInfoResponse": {
+        "properties": {
+          "projectName": {
+            "type": "string",
+            "title": "Projectname"
+          },
+          "courseTitle": {
+            "type": "string",
+            "title": "Coursetitle"
+          },
+          "academicUseWarning": {
+            "type": "string",
+            "title": "Academicusewarning"
+          },
+          "clinicallyValidated": {
+            "type": "boolean",
+            "title": "Clinicallyvalidated"
+          },
+          "architecture": {
+            "type": "string",
+            "title": "Architecture"
+          },
+          "inputShape": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Inputshape"
+          },
+          "inputSpec": {
+            "type": "string",
+            "title": "Inputspec"
+          },
+          "classCount": {
+            "type": "integer",
+            "title": "Classcount"
+          },
+          "classes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Classes"
+          },
+          "classMapping": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Classmapping"
+          },
+          "trainingApproach": {
+            "type": "string",
+            "title": "Trainingapproach"
+          },
+          "modelVersion": {
+            "type": "string",
+            "title": "Modelversion"
+          },
+          "preprocessingVersion": {
+            "type": "string",
+            "title": "Preprocessingversion"
+          },
+          "bestStage": {
+            "type": "string",
+            "title": "Beststage"
+          },
+          "bestEpoch": {
+            "type": "integer",
+            "title": "Bestepoch"
+          },
+          "bestValidationMacroF1": {
+            "type": "number",
+            "title": "Bestvalidationmacrof1"
+          },
+          "checkpointHash": {
+            "type": "string",
+            "title": "Checkpointhash"
+          },
+          "precision": {
+            "type": "string",
+            "title": "Precision"
+          },
+          "device": {
+            "type": "string",
+            "title": "Device"
+          },
+          "calibrationMethod": {
+            "type": "string",
+            "title": "Calibrationmethod"
+          },
+          "calibrationTemperature": {
+            "type": "number",
+            "title": "Calibrationtemperature"
+          },
+          "gradcamTargetLayer": {
+            "type": "string",
+            "title": "Gradcamtargetlayer"
+          },
+          "reviewThresholds": {
+            "$ref": "#/components/schemas/ReviewThresholdsInfo"
+          },
+          "confidenceThreshold": {
+            "type": "number",
+            "title": "Confidencethreshold"
+          },
+          "entropyThreshold": {
+            "type": "number",
+            "title": "Entropythreshold"
+          },
+          "knownLimitation": {
+            "type": "string",
+            "title": "Knownlimitation"
+          },
+          "internalTestAccuracy": {
+            "type": "number",
+            "title": "Internaltestaccuracy"
+          },
+          "internalTestFraction": {
+            "type": "string",
+            "title": "Internaltestfraction"
+          },
+          "internalEvaluationPrecision": {
+            "type": "string",
+            "title": "Internalevaluationprecision"
+          },
+          "externalIdridAccuracyApprox": {
+            "type": "number",
+            "title": "Externalidridaccuracyapprox"
+          },
+          "internalTestMetric": {
+            "$ref": "#/components/schemas/SplitMetricSummary"
+          },
+          "externalIdridMetric": {
+            "$ref": "#/components/schemas/SplitMetricSummary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "projectName",
+          "courseTitle",
+          "academicUseWarning",
+          "clinicallyValidated",
+          "architecture",
+          "inputShape",
+          "inputSpec",
+          "classCount",
+          "classes",
+          "classMapping",
+          "trainingApproach",
+          "modelVersion",
+          "preprocessingVersion",
+          "bestStage",
+          "bestEpoch",
+          "bestValidationMacroF1",
+          "checkpointHash",
+          "precision",
+          "device",
+          "calibrationMethod",
+          "calibrationTemperature",
+          "gradcamTargetLayer",
+          "reviewThresholds",
+          "confidenceThreshold",
+          "entropyThreshold",
+          "knownLimitation",
+          "internalTestAccuracy",
+          "internalTestFraction",
+          "internalEvaluationPrecision",
+          "externalIdridAccuracyApprox",
+          "internalTestMetric",
+          "externalIdridMetric"
+        ],
+        "title": "ModelInfoResponse"
+      },
+      "ReadinessChecks": {
+        "properties": {
+          "modelLoaded": {
+            "type": "boolean",
+            "title": "Modelloaded"
+          },
+          "hashVerified": {
+            "type": "boolean",
+            "title": "Hashverified"
+          },
+          "classMappingLoaded": {
+            "type": "boolean",
+            "title": "Classmappingloaded"
+          },
+          "preprocessingReady": {
+            "type": "boolean",
+            "title": "Preprocessingready"
+          },
+          "calibrationReady": {
+            "type": "boolean",
+            "title": "Calibrationready"
+          },
+          "gradcamLayerVerified": {
+            "type": "boolean",
+            "title": "Gradcamlayerverified"
+          }
+        },
+        "type": "object",
+        "required": [
+          "modelLoaded",
+          "hashVerified",
+          "classMappingLoaded",
+          "preprocessingReady",
+          "calibrationReady",
+          "gradcamLayerVerified"
+        ],
+        "title": "ReadinessChecks"
+      },
+      "ReadinessResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          },
+          "checks": {
+            "$ref": "#/components/schemas/ReadinessChecks"
+          },
+          "device": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device"
+          },
+          "precision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "ready",
+          "checks"
+        ],
+        "title": "ReadinessResponse"
+      },
+      "ReviewThresholdsInfo": {
+        "properties": {
+          "confidenceThreshold": {
+            "type": "number",
+            "title": "Confidencethreshold"
+          },
+          "entropyThreshold": {
+            "type": "number",
+            "title": "Entropythreshold"
+          },
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          },
+          "experimentalNotice": {
+            "type": "string",
+            "title": "Experimentalnotice"
+          }
+        },
+        "type": "object",
+        "required": [
+          "confidenceThreshold",
+          "entropyThreshold",
+          "rule",
+          "experimentalNotice"
+        ],
+        "title": "ReviewThresholdsInfo"
+      },
+      "SplitMetricSummary": {
+        "properties": {
+          "split": {
+            "type": "string",
+            "title": "Split"
+          },
+          "accuracy": {
+            "type": "number",
+            "title": "Accuracy"
+          },
+          "correct": {
+            "type": "integer",
+            "title": "Correct"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "precision": {
+            "type": "string",
+            "title": "Precision"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "split",
+          "accuracy",
+          "correct",
+          "total",
+          "precision",
+          "note"
+        ],
+        "title": "SplitMetricSummary"
+      }
+    }
+  }
+}
