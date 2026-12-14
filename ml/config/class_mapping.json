@@ -1,0 +1,18 @@
+{
+  "class_to_index": {
+    "No_DR": 0,
+    "Mild": 1,
+    "Moderate": 2,
+    "Severe": 3,
+    "Proliferate_DR": 4
+  },
+  "index_to_class": {
+    "0": "No_DR",
+    "1": "Mild",
+    "2": "Moderate",
+    "3": "Severe",
+    "4": "Proliferate_DR"
+  },
+  "n_classes": 5,
+  "verified_against": "audit final_audit_manifest.csv original_label column"
+}

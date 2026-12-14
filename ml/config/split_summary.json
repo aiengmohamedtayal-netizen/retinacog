@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "fractions": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "unit": "group (audit similarity group + exact-duplicate hash)",
+  "strategy": "per-class greedy fill against the target ratio, groups placed largest first",
+  "sizes": {
+    "train": 2422,
+    "validation": 521,
+    "test": 521
+  },
+  "external_test": 516,
+  "held_out": 198,
+  "achieved_fractions": {
+    "train": 0.6992,
+    "validation": 0.1504,
+    "test": 0.1504
+  },
+  "target_fractions": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "deviation_note": "greedy group-level assignment cannot hit the exact ratio when a group spans several images; the deviation is recorded above"
+}

@@ -1,0 +1,32 @@
+{
+  "registry_version": 1,
+  "models": [
+    {
+      "id": "retinacog-efficientnet-b0-stage-b-e19",
+      "architecture": "EfficientNet-B0",
+      "num_classes": 5,
+      "classes": ["No_DR", "Mild", "Moderate", "Severe", "Proliferate_DR"],
+      "checkpoint_format": "retinacog-phase03-1",
+      "precision": "float32",
+      "file_name": "best_model.pth",
+      "size_bytes": 41720277,
+      "sha256": "fb31649387dcaf56cad9d8a9f007febcc786e24a299d8714fd3e78ae680cce0a",
+      "storage": "external (Google Drive); not tracked in Git",
+      "drive_url": "https://drive.google.com/file/d/1ktKGEJW9Ixr8sac28XXm9TT5XdunZwxf/view",
+      "local_path": "apps/api/model/best_model.pth",
+      "calibration": {"method": "temperature_scaling", "temperature": 0.9135, "config": "ml/config/temperature.json"},
+      "review_policy": {"min_confidence": 0.40, "max_normalized_entropy": 0.45, "config": "ml/config/review_policy.yaml"},
+      "explainability": {"method": "Grad-CAM", "target_layer": "features[-1]"},
+      "metrics": {
+        "internal_test_accuracy": 0.7678,
+        "internal_test_correct": 400,
+        "internal_test_total": 521,
+        "external_idrid_accuracy": 0.4535,
+        "external_idrid_correct": 234,
+        "external_idrid_total": 516
+      },
+      "metadata": "models/MODEL_METADATA.json",
+      "checksum_file": "models/MODEL_CHECKSUM.sha256"
+    }
+  ]
+}

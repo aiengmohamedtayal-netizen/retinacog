@@ -3,13 +3,23 @@
   "private": true,
   "version": "0.6.0",
   "description": "RetinaCog — Experimental Academic Retinal Fundus Analysis Platform (AI315 — Computational Cognitive Science)",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "dev": "pnpm --filter @retinacog/web dev",
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "node scripts/dev.mjs web",
+    "dev:api": "node scripts/dev.mjs api",
     "build": "pnpm --filter @retinacog/web build",
     "preview": "pnpm --filter @retinacog/web preview",
     "typecheck": "pnpm --filter @retinacog/web typecheck",
-    "lint": "pnpm --filter @retinacog/web lint",
-    "test": "pnpm --filter @retinacog/web test",
-    "test:e2e": "pnpm --filter @retinacog/web test:e2e"
+    "lint": "pnpm --filter @retinacog/web lint && cd apps/api && uv run ruff check .",
+    "test": "pnpm --filter @retinacog/web test && cd apps/api && uv run pytest",
+    "test:web": "pnpm --filter @retinacog/web test",
+    "test:api": "cd apps/api && uv run pytest",
+    "test:e2e": "pnpm --filter @retinacog/web test:e2e",
+    "verify:repo": "python3 scripts/verify_repository.py",
+    "verify:model": "cd apps/api && uv run python scripts/verify_model.py",
+    "verify": "pnpm verify:repo && pnpm typecheck && pnpm lint && pnpm test && pnpm build"
   }
 }

@@ -1,0 +1,57 @@
+version: phase05-review-policy-1
+status: experimental_not_clinical
+rule: review_required = confidence < confidence_threshold OR normalized_entropy >
+  entropy_threshold
+derived_on: validation split predictions only
+forbidden_splits:
+- test
+- external_test
+objective:
+  description: Maximise macro F1 among automatically accepted predictions subject
+    to a coverage floor, breaking ties toward fewer unreferred errors. Coverage is
+    the fraction answered without review; selective risk is the error rate on that
+    accepted subset.
+  primary: macro_f1_accepted
+  tie_breakers:
+  - selective_risk_ascending
+  - coverage_descending
+  - confidence_threshold_ascending
+  min_coverage: 0.55
+grid:
+  confidence_thresholds:
+  - 0.4
+  - 0.45
+  - 0.5
+  - 0.55
+  - 0.6
+  - 0.65
+  - 0.7
+  - 0.75
+  - 0.8
+  - 0.85
+  - 0.9
+  entropy_thresholds:
+  - 0.2
+  - 0.25
+  - 0.3
+  - 0.35
+  - 0.4
+  - 0.45
+  - 0.5
+  - 0.55
+  - 0.6
+  - 0.7
+  - 0.8
+selected_operating_point:
+  confidence_threshold: 0.4
+  entropy_threshold: 0.45
+  frozen: true
+  selected_at: '2026-12-14T06:51:21Z'
+  selected_from: validation
+  coverage: 0.5585412667946257
+  selective_risk: 0.048109965635738834
+  macro_f1_accepted: 0.6682539682539682
+  objective: max macro_f1 among accepted predictions subject to coverage >= 0.55
+caveat: These thresholds are an experimental engineering choice made on one dataset
+  split. They are not clinical referral rules, they do not encode a triage standard,
+  and they must not be used to decide patient care.

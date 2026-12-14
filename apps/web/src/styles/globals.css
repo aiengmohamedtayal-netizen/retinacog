@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-elevated: var(--surface-elevated);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-success-text: var(--success-text);
+
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-text: var(--warning-text);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-text: var(--destructive-text);
+
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-soft: var(--info-soft);
+  --color-info-text: var(--info-text);
+
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-ring: var(--ring);
+
+  --color-chart-primary: var(--chart-primary);
+  --color-chart-secondary: var(--chart-secondary);
+  --color-chart-warning: var(--chart-warning);
+  --color-chart-axis: var(--chart-axis);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1rem;
+}
+
+/* ==========================================================================
+   RetinaCog Semantic Design Tokens
+   - Calm dark charcoal/navy workspace as initial default
+   - Warm off-white light theme with zero !important overrides
+   - WCAG 2.2 AA contrast verified across foreground/surface pairings
+   ========================================================================== */
+
+:root,
+:root.dark {
+  color-scheme: dark;
+
+  --background: #0f1419;
+  --foreground: #edf1f3;
+
+  --surface: #141b22;
+  --surface-subtle: #11171d;
+  --surface-elevated: #18212a;
+
+  --card: #151d25;
+  --card-foreground: #edf1f3;
+
+  --popover: #1b2530;
+  --popover-foreground: #edf1f3;
+
+  --primary: #34b8af;
+  --primary-foreground: #061e1d;
+
+  --secondary: #1e2b36;
+  --secondary-foreground: #d2e4e6;
+
+  --muted: #1c2630;
+  --muted-foreground: #96a7b6;
+
+  --accent: #163036;
+  --accent-foreground: #8ce0da;
+
+  --success: #349a74;
+  --success-foreground: #051f15;
+  --success-soft: rgba(52, 154, 116, 0.14);
+  --success-text: #7bd6b3;
+
+  --warning: #d89f38;
+  --warning-foreground: #201403;
+  --warning-soft: rgba(216, 159, 56, 0.15);
+  --warning-text: #f0c674;
+
+  --destructive: #b94242;
+  --destructive-foreground: #ffffff;
+  --destructive-soft: rgba(185, 66, 66, 0.16);
+  --destructive-text: #f29696;
+
+  --info: #4b89c8;
+  --info-foreground: #07192b;
+  --info-soft: rgba(75, 137, 200, 0.16);
+  --info-text: #92c3f4;
+
+  --border: rgba(216, 232, 238, 0.12);
+  --border-subtle: rgba(216, 232, 238, 0.07);
+  --ring: #5ed4cc;
+
+  --chart-primary: #34b8af;
+  --chart-secondary: #639ed4;
+  --chart-warning: #e2ad4d;
+  --chart-axis: #91a4b4;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.34);
+}
+
+:root.light,
+:root:not(.dark) {
+  color-scheme: light;
+
+  --background: #f6f5f0;
+  --foreground: #1b242b;
+
+  --surface: #eeede7;
+  --surface-subtle: #f2f1ec;
+  --surface-elevated: #ffffff;
+
+  --card: #ffffff;
+  --card-foreground: #1b242b;
+
+  --popover: #ffffff;
+  --popover-foreground: #1b242b;
+
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+
+  --secondary: #e4ecec;
+  --secondary-foreground: #173437;
+
+  --muted: #eae9e2;
+  --muted-foreground: #505e6b;
+
+  --accent: #e1f0ee;
+  --accent-foreground: #0b5852;
+
+  --success: #1f7a57;
+  --success-foreground: #ffffff;
+  --success-soft: #e3f3ec;
+  --success-text: #155c40;
+
+  --warning: #b0650c;
+  --warning-foreground: #ffffff;
+  --warning-soft: #fcf1dd;
+  --warning-text: #7a4506;
+
+  --destructive: #b43434;
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #fbeaea;
+  --destructive-text: #862121;
+
+  --info: #235f96;
+  --info-foreground: #ffffff;
+  --info-soft: #e6f0fa;
+  --info-text: #194874;
+
+  --border: #dbd9d0;
+  --border-subtle: #e9e7df;
+  --ring: #0f766e;
+
+  --chart-primary: #0f766e;
+  --chart-secondary: #2c6ca3;
+  --chart-warning: #b56a0f;
+  --chart-axis: #586673;
+
+  --shadow-card: 0 1px 2px rgba(27, 36, 43, 0.05);
+  --shadow-elevated: 0 10px 26px rgba(27, 36, 43, 0.09);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+    line-height: 1.65;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  a[href],
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* ==========================================================================
+   RetinaCog Utility Primitives (RTL-safe, Bidi-isolated metrics, Safe-area)
+   ========================================================================== */
+
+.retinacog-card {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.metric-value {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

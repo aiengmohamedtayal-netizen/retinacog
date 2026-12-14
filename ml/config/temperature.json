@@ -1,0 +1,554 @@
+{
+  "generated_at": "2026-12-13T21:49:59Z",
+  "method": "temperature scaling (single scalar, logits divided by T)",
+  "fit_split": "validation",
+  "fit_samples": 521,
+  "fitted": {
+    "at_search_bound": false,
+    "bound_note": "optimum is inside the search range",
+    "temperature": 0.913459573100287,
+    "log_temperature": -0.09051615909651636,
+    "nll_at_best": 0.6227044709256433,
+    "nll_at_one": 0.6250415100642014,
+    "search": {
+      "method": "ternary search on log temperature",
+      "bounds": [
+        0.05,
+        10.0
+      ],
+      "iterations": 120,
+      "grid_points": 41,
+      "curve": [
+        {
+          "log_temperature": -2.995732273553991,
+          "temperature": 0.05000000000000001,
+          "nll": 4.24124314871573
+        },
+        {
+          "log_temperature": -2.8632743393902897,
+          "temperature": 0.05708154957083471,
+          "nll": 3.953559584267718
+        },
+        {
+          "log_temperature": -2.730816405226589,
+          "temperature": 0.06516606602815317,
+          "nll": 3.662463402978126
+        },
+        {
+          "log_temperature": -2.598358471062888,
+          "temperature": 0.07439560056644626,
+          "nll": 3.366204975574204
+        },
+        {
+          "log_temperature": -2.465900536899187,
+          "temperature": 0.0849323232317124,
+          "nll": 3.0723109590658297
+        },
+        {
+          "log_temperature": -2.333442602735486,
+          "temperature": 0.09696137237434291,
+          "nll": 2.775508058063237
+        },
+        {
+          "log_temperature": -2.200984668571785,
+          "temperature": 0.11069410767284435,
+          "nll": 2.4815467829765407
+        },
+        {
+          "log_temperature": -2.068526734408084,
+          "temperature": 0.12637182388653556,
+          "nll": 2.20185803867226
+        },
+        {
+          "log_temperature": -1.9360688002443833,
+          "temperature": 0.1442699905907214,
+          "nll": 1.9473829939674727
+        },
+        {
+          "log_temperature": -1.8036108660806824,
+          "temperature": 0.16470309238976236,
+          "nll": 1.7261583297315002
+        },
+        {
+          "log_temperature": -1.6711529319169816,
+          "temperature": 0.18803015465431971,
+          "nll": 1.5339559931211006
+        },
+        {
+          "log_temperature": -1.5386949977532804,
+          "temperature": 0.21466105187424533,
+          "nll": 1.3616172332774394
+        },
+        {
+          "log_temperature": -1.4062370635895796,
+          "temperature": 0.24506370946974507,
+          "nll": 1.2132398710830186
+        },
+        {
+          "log_temperature": -1.2737791294258787,
+          "temperature": 0.27977232560219767,
+          "nll": 1.0862331431286458
+        },
+        {
+          "log_temperature": -1.1413211952621776,
+          "temperature": 0.31939675744819107,
+          "nll": 0.9783598913627245
+        },
+        {
+          "log_temperature": -1.0088632610984767,
+          "temperature": 0.36463323686085564,
+          "nll": 0.8876853515718484
+        },
+        {
+          "log_temperature": -0.8764053269347758,
+          "temperature": 0.4162766037009368,
+          "nll": 0.8125357724836972
+        },
+        {
+          "log_temperature": -0.7439473927710747,
+          "temperature": 0.4752342717866747,
+          "nll": 0.7514708598544335
+        },
+        {
+          "log_temperature": -0.611489458607374,
+          "temperature": 0.5425421728550118,
+          "nll": 0.7032724283812165
+        },
+        {
+          "log_temperature": -0.4790315244436729,
+          "temperature": 0.6193829586818346,
+          "nll": 0.6669471878823925
+        },
+        {
+          "log_temperature": -0.34657359027997225,
+          "temperature": 0.7071067811865478,
+          "nll": 0.6417348138920187
+        },
+        {
+          "log_temperature": -0.21411565611627115,
+          "temperature": 0.8072550156434659,
+          "nll": 0.627105423191105
+        },
+        {
+          "log_temperature": -0.08165772195257004,
+          "temperature": 0.921587343835149,
+          "nll": 0.6227269377639465
+        },
+        {
+          "log_temperature": 0.050800212211130624,
+          "temperature": 1.0521126730195982,
+          "nll": 0.6283868004425577
+        },
+        {
+          "log_temperature": 0.18325814637483173,
+          "temperature": 1.2011244339814322,
+          "nll": 0.6438665148224941
+        },
+        {
+          "log_temperature": 0.31571608053853284,
+          "temperature": 1.371240878381038,
+          "nll": 0.6687891566013573
+        },
+        {
+          "log_temperature": 0.4481740147022335,
+          "temperature": 1.565451083457242,
+          "nll": 0.7024805330558566
+        },
+        {
+          "log_temperature": 0.5806319488659346,
+          "temperature": 1.787167472421629,
+          "nll": 0.7438912569600092
+        },
+        {
+          "log_temperature": 0.7130898830296357,
+          "temperature": 2.0402857733683715,
+          "nll": 0.7916111543061024
+        },
+        {
+          "log_temperature": 0.8455478171933364,
+          "temperature": 2.3292534702239096,
+          "nll": 0.843974102221339
+        },
+        {
+          "log_temperature": 0.9780057513570375,
+          "temperature": 2.659147948472497,
+          "nll": 0.8992184836760602
+        },
+        {
+          "log_temperature": 1.1104636855207386,
+          "temperature": 3.035765708738325,
+          "nll": 0.9556537941863218
+        },
+        {
+          "log_temperature": 1.2429216196844393,
+          "temperature": 3.4657242157757353,
+          "nll": 1.011792090062716
+        },
+        {
+          "log_temperature": 1.37537955384814,
+          "temperature": 3.9565781724328954,
+          "nll": 1.066424441882202
+        },
+        {
+          "log_temperature": 1.5078374880118415,
+          "temperature": 4.51695226161222,
+          "nll": 1.1186437474997257
+        },
+        {
+          "log_temperature": 1.6402954221755421,
+          "temperature": 5.156692688606235,
+          "nll": 1.1678278253359602
+        },
+        {
+          "log_temperature": 1.7727533563392428,
+          "temperature": 5.887040186524751,
+          "nll": 1.213599812895746
+        },
+        {
+          "log_temperature": 1.9052112905029444,
+          "temperature": 6.720827524652174,
+          "nll": 1.2557800349604658
+        },
+        {
+          "log_temperature": 2.037669224666645,
+          "temperature": 7.672704990109263,
+          "nll": 1.2943386329618665
+        },
+        {
+          "log_temperature": 2.1701271588303457,
+          "temperature": 8.759397804706252,
+          "nll": 1.3293538260987547
+        },
+        {
+          "log_temperature": 2.302585092994046,
+          "temperature": 10.000000000000002,
+          "nll": 1.3609775928070686
+        }
+      ]
+    },
+    "objective": "negative log likelihood on the validation split",
+    "frozen_model": true,
+    "n_parameters_fitted": 1
+  },
+  "validation_report": {
+    "temperature": 0.913459573100287,
+    "n_samples": 521,
+    "nll": {
+      "before": 0.6250415100642014,
+      "after": 0.6227044709256433
+    },
+    "brier": {
+      "before": 0.33008022175439733,
+      "after": 0.3308855806520135
+    },
+    "ece": {
+      "before": 0.05871068006267856,
+      "after": 0.0553000485750913
+    },
+    "mce": {
+      "before": 0.3085101239409181,
+      "after": 0.31143663511349334
+    },
+    "reliability": {
+      "before": {
+        "ece": 0.05871068006267856,
+        "mce": 0.3085101239409181,
+        "n_bins": 15,
+        "bins": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.0667,
+            "count": 0,
+            "avg_confidence": null,
+            "accuracy": null,
+            "gap": null
+          },
+          {
+            "bin": 1,
+            "lower": 0.0667,
+            "upper": 0.1333,
+            "count": 0,
+            "avg_confidence": null,
+            "accuracy": null,
+            "gap": null
+          },
+          {
+            "bin": 2,
+            "lower": 0.1333,
+            "upper": 0.2,
+            "count": 0,
+            "avg_confidence": null,
+            "accuracy": null,
+            "gap": null
+          },
+          {
+            "bin": 3,
+            "lower": 0.2,
+            "upper": 0.2667,
+            "count": 0,
+            "avg_confidence": null,
+            "accuracy": null,
+            "gap": null
+          },
+          {
+            "bin": 4,
+            "lower": 0.2667,
+            "upper": 0.3333,
+            "count": 5,
+            "avg_confidence": 0.30851,
+            "accuracy": 0.0,
+            "gap": 0.30851
+          },
+          {
+            "bin": 5,
+            "lower": 0.3333,
+            "upper": 0.4,
+            "count": 32,
+            "avg_confidence": 0.374916,
+            "accuracy": 0.4375,
+            "gap": 0.062584
+          },
+          {
+            "bin": 6,
+            "lower": 0.4,
+            "upper": 0.4667,
+            "count": 47,
+            "avg_confidence": 0.433327,
+            "accuracy": 0.489362,
+            "gap": 0.056035
+          },
+          {
+            "bin": 7,
+            "lower": 0.4667,
+            "upper": 0.5333,
+            "count": 49,
+            "avg_confidence": 0.494665,
+            "accuracy": 0.44898,
+            "gap": 0.045685
+          },
+          {
+            "bin": 8,
+            "lower": 0.5333,
+            "upper": 0.6,
+            "count": 40,
+            "avg_confidence": 0.562853,
+            "accuracy": 0.625,
+            "gap": 0.062147
+          },
+          {
+            "bin": 9,
+            "lower": 0.6,
+            "upper": 0.6667,
+            "count": 35,
+            "avg_confidence": 0.63674,
+            "accuracy": 0.514286,
+            "gap": 0.122454
+          },
+          {
+            "bin": 10,
+            "lower": 0.6667,
+            "upper": 0.7333,
+            "count": 23,
+            "avg_confidence": 0.702121,
+            "accuracy": 0.608696,
+            "gap": 0.093425
+          },
+          {
+            "bin": 11,
+            "lower": 0.7333,
+            "upper": 0.8,
+            "count": 32,
+            "avg_confidence": 0.77173,
+            "accuracy": 0.78125,
+            "gap": 0.00952
+          },
+          {
+            "bin": 12,
+            "lower": 0.8,
+            "upper": 0.8667,
+            "count": 27,
+            "avg_confidence": 0.836096,
+            "accuracy": 0.703704,
+            "gap": 0.132392
+          },
+          {
+            "bin": 13,
+            "lower": 0.8667,
+            "upper": 0.9333,
+            "count": 58,
+            "avg_confidence": 0.908067,
+            "accuracy": 0.982759,
+            "gap": 0.074692
+          },
+          {
+            "bin": 14,
+            "lower": 0.9333,
+            "upper": 1.0,
+            "count": 173,
+            "avg_confidence": 0.970873,
+            "accuracy": 1.0,
+            "gap": 0.029127
+          }
+        ],
+        "definition": "top-1 confidence, equal-width bins, weighted by bin population"
+      },
+      "after": {
+        "ece": 0.0553000485750913,
+        "mce": 0.31143663511349334,
+        "n_bins": 15,
+        "bins": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.0667,
+            "count": 0,
+            "avg_confidence": null,
+            "accuracy": null,
+            "gap": null
+          },
+          {
+            "bin": 1,
+            "lower": 0.0667,
+            "upper": 0.1333,
+            "count": 0,
+            "avg_confidence": null,
+            "accuracy": null,
+            "gap": null
+          },
+          {
+            "bin": 2,
+            "lower": 0.1333,
+            "upper": 0.2,
+            "count": 0,
+            "avg_confidence": null,
+            "accuracy": null,
+            "gap": null
+          },
+          {
+            "bin": 3,
+            "lower": 0.2,
+            "upper": 0.2667,
+            "count": 0,
+            "avg_confidence": null,
+            "accuracy": null,
+            "gap": null
+          },
+          {
+            "bin": 4,
+            "lower": 0.2667,
+            "upper": 0.3333,
+            "count": 4,
+            "avg_confidence": 0.311437,
+            "accuracy": 0.0,
+            "gap": 0.311437
+          },
+          {
+            "bin": 5,
+            "lower": 0.3333,
+            "upper": 0.4,
+            "count": 26,
+            "avg_confidence": 0.379255,
+            "accuracy": 0.423077,
+            "gap": 0.043822
+          },
+          {
+            "bin": 6,
+            "lower": 0.4,
+            "upper": 0.4667,
+            "count": 44,
+            "avg_confidence": 0.436892,
+            "accuracy": 0.522727,
+            "gap": 0.085836
+          },
+          {
+            "bin": 7,
+            "lower": 0.4667,
+            "upper": 0.5333,
+            "count": 47,
+            "avg_confidence": 0.498846,
+            "accuracy": 0.425532,
+            "gap": 0.073314
+          },
+          {
+            "bin": 8,
+            "lower": 0.5333,
+            "upper": 0.6,
+            "count": 37,
+            "avg_confidence": 0.565546,
+            "accuracy": 0.594595,
+            "gap": 0.029048
+          },
+          {
+            "bin": 9,
+            "lower": 0.6,
+            "upper": 0.6667,
+            "count": 28,
+            "avg_confidence": 0.625376,
+            "accuracy": 0.535714,
+            "gap": 0.089661
+          },
+          {
+            "bin": 10,
+            "lower": 0.6667,
+            "upper": 0.7333,
+            "count": 34,
+            "avg_confidence": 0.696974,
+            "accuracy": 0.470588,
+            "gap": 0.226386
+          },
+          {
+            "bin": 11,
+            "lower": 0.7333,
+            "upper": 0.8,
+            "count": 25,
+            "avg_confidence": 0.769574,
+            "accuracy": 0.72,
+            "gap": 0.049574
+          },
+          {
+            "bin": 12,
+            "lower": 0.8,
+            "upper": 0.8667,
+            "count": 29,
+            "avg_confidence": 0.830451,
+            "accuracy": 0.827586,
+            "gap": 0.002865
+          },
+          {
+            "bin": 13,
+            "lower": 0.8667,
+            "upper": 0.9333,
+            "count": 46,
+            "avg_confidence": 0.905578,
+            "accuracy": 0.869565,
+            "gap": 0.036012
+          },
+          {
+            "bin": 14,
+            "lower": 0.9333,
+            "upper": 1.0,
+            "count": 201,
+            "avg_confidence": 0.975412,
+            "accuracy": 1.0,
+            "gap": 0.024588
+          }
+        ],
+        "definition": "top-1 confidence, equal-width bins, weighted by bin population"
+      }
+    },
+    "definition": "top-1 confidence ECE with equal-width bins"
+  },
+  "model_checkpoint": "best_model.pth",
+  "selected_stage": "stage_b_fine_tuning",
+  "forbidden_splits": [
+    "test",
+    "external_test"
+  ],
+  "applied_unchanged_to": [
+    "validation",
+    "test",
+    "external_test"
+  ],
+  "caveat": "Temperature scaling improves probability calibration on in-distribution data. Calibrated probabilities are not medically validated, and the external set was not used to fit or tune the temperature."
+}
