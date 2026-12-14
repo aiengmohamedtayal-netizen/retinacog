@@ -1,0 +1,57 @@
+{
+  "n_images": {
+    "train": 2422,
+    "validation": 521,
+    "test": 521
+  },
+  "total_images": 3464,
+  "duplicate_image_ids_across_splits": 0,
+  "id_overlap": {
+    "train__validation": 0,
+    "train__test": 0,
+    "validation__test": 0
+  },
+  "sha256_overlap": {
+    "train__validation": 0,
+    "train__test": 0,
+    "validation__test": 0
+  },
+  "group_overlap": {
+    "train__validation": 0,
+    "train__test": 0,
+    "validation__test": 0
+  },
+  "groups_spanning_splits": 0,
+  "images_in_groups_spanning_splits": 0,
+  "class_coverage": {
+    "train": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "validation": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "test": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "every_class_in_every_split": true,
+  "patient_level_identifiers_available": false,
+  "idrid_images_in_development": 0,
+  "passed": true,
+  "idrid_sha_in_development": 0,
+  "idrid_role": "external test only: never used for training, validation, tuning, calibration or preprocessing choice",
+  "held_out_images": 198,
+  "development_set_size": 3464
+}

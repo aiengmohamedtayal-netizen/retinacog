@@ -15,6 +15,7 @@ import { MOCK_SCENARIO_LIST } from "@/features/analysis/fixtures/mock-scenarios"
 import { useImageUpload } from "@/features/analysis/hooks/useImageUpload";
 import { useRunAnalysis } from "@/features/analysis/hooks/useRunAnalysis";
 import type { MockScenarioId } from "@/features/analysis/types/analysis";
+import { useSystemHealth } from "@/features/system-status/hooks/useSystemHealth";
 import { cn } from "@/lib/cn";
 import { ApiClientError } from "@/services/api-client";
 
@@ -31,6 +32,7 @@ export function AnalyzePage() {
   } = useImageUpload();
 
   const { stage, result, error, isPending, runAnalysis, resetAnalysis } = useRunAnalysis();
+  const { data: systemHealth, isError: isHealthError } = useSystemHealth();
   const [mockSelection, setMockSelection] = useState<MockSelection>("auto");
   const resultFocusRef = useRef<HTMLDivElement | null>(null);
 
@@ -63,6 +65,9 @@ export function AnalyzePage() {
   };
 
   const isAnalyzeDisabled = !selected || Boolean(validationError) || isPending;
+  const isApiUnavailable =
+    !APP_ENV.isMockMode && (isHealthError || systemHealth?.status === "offline");
+  const isModelNotReady = !APP_ENV.isMockMode && systemHealth?.status === "degraded";
 
   return (
     <div className="space-y-6">
@@ -89,6 +94,27 @@ export function AnalyzePage() {
             </Button>
           ) : null}
         </div>
+
+        {isApiUnavailable ? (
+          <div
+            role="status"
+            className="rounded-xl border border-destructive/30 bg-destructive-soft px-4 py-3 text-xs text-destructive-text"
+          >
+            <strong>الخدمة الخلفية غير متاحة حاليًا:</strong> تعذّر الوصول إلى خادم التحليل على{" "}
+            <BdiValue>{APP_ENV.apiBaseUrl}</BdiValue>. تأكد من تشغيل خدمة <BdiValue>FastAPI</BdiValue>{" "}
+            أو استخدم صفحة النتيجة التجريبية في القائمة.
+          </div>
+        ) : null}
+
+        {isModelNotReady ? (
+          <div
+            role="status"
+            className="rounded-xl border border-warning/35 bg-warning-soft px-4 py-3 text-xs text-warning-text"
+          >
+            <strong>النموذج غير جاهز بعد (MODEL_NOT_READY):</strong> الخادم متصل لكن تهيئة النموذج
+            المرجعي لم تكتمل بعد.
+          </div>
+        ) : null}
 
         <Card>
           <CardHeader>

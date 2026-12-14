@@ -24,6 +24,15 @@ export function ModelStatusIndicator({ compact = false }: { compact?: boolean })
     );
   }
 
+  if (data?.status === "degraded") {
+    return (
+      <div className="flex items-center gap-2 rounded-xl border border-warning/35 bg-warning-soft px-3 py-2 text-xs text-warning-text">
+        <Activity className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <span className="truncate">النموذج غير جاهز بعد</span>
+      </div>
+    );
+  }
+
   const isMock = data?.mode === "mock";
 
   return (

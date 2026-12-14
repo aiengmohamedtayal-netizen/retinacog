@@ -1,0 +1,42 @@
+# RetinaCog Phase 03 - model configuration
+# EfficientNet-B0, ImageNet pretrained, five-class diabetic retinopathy severity.
+name: efficientnet_b0
+source: torchvision
+pretrained: true
+pretrained_weights: IMAGENET1K_V1
+num_classes: 5
+input_size: [3, 224, 224]
+dropout: 0.2
+output: raw_logits          # softmax only where probabilities are needed
+pooling: global_average_pooling
+
+classifier:
+  dropout: 0.2
+  linear_in_features: 1280
+  linear_out_features: 5
+
+class_names: [No_DR, Mild, Moderate, Severe, Proliferate_DR]
+class_mapping:
+  No_DR: 0
+  Mild: 1
+  Moderate: 2
+  Severe: 3
+  Proliferate_DR: 4
+
+normalisation:
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  source: Phase 02 preprocessing config (ImageNet statistics, inside the torch transforms)
+
+gradcam:
+  implemented: false          # Phase 03 documents the target layer only
+  recommended_target_layer: features[-1]
+  feature_channels: 1280
+  feature_grid: 7x7
+  note: attach a forward hook on model.features[-1] in Phase 04/05
+
+checkpoint:
+  metric: val_macro_f1
+  save_best: true
+  save_last: true
+  save_resume: true

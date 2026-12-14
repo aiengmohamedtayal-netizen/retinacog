@@ -46,6 +46,8 @@ export interface AnalysisResponse {
   scenarioId?: MockScenarioId;
   calibrationTemperature?: number;
   gradcamTargetLayer?: string;
+  explanationAvailable?: boolean;
+  processingTimeMs?: number;
 }
 
 export interface ModelInfoResponse {
@@ -77,6 +79,8 @@ export interface AnalyzeRequestPayload {
   localPreviewUrl?: string;
   /** Used only by MockAnalysisService for deterministic UI scenario testing */
   mockScenario?: MockScenarioId;
+  gradcamTargetClass?: number;
+  signal?: AbortSignal;
   onStageChange?: (stage: "uploading" | "processing") => void;
 }
 

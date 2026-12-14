@@ -1,0 +1,19 @@
+{
+  "class_weights": {
+    "0": 0.38752,
+    "1": 2.070085,
+    "2": 0.756875,
+    "3": 4.212174,
+    "4": 2.646995
+  },
+  "train_counts": {
+    "No_DR": 1250,
+    "Mild": 234,
+    "Moderate": 640,
+    "Severe": 115,
+    "Proliferate_DR": 183
+  },
+  "formula": "w_c = N / (K * n_c)",
+  "computed_from": "training split only",
+  "note": "validation, internal test and external test labels are never used here"
+}

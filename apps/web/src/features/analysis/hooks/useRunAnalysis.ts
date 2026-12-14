@@ -13,6 +13,7 @@ export function useRunAnalysis() {
   const [stage, setStage] = useState<AnalysisStage>("idle");
 
   const mutation = useMutation<AnalysisResponse, Error, Omit<AnalyzeRequestPayload, "onStageChange">>({
+    retry: false,
     mutationFn: async (payload) => {
       setStage("uploading");
       return getAnalysisService().analyzeImage({
@@ -24,12 +25,13 @@ export function useRunAnalysis() {
     },
     onSuccess: (data) => {
       setStage("success");
+      const prefix = data.isMockData ? "اكتمل التحليل التجريبي" : "اكتمل التحليل";
       if (data.reviewRequired) {
-        toast.warning("اكتمل التحليل التجريبي — يُنصح بمراجعة بشرية", {
+        toast.warning(`${prefix} — يُنصح بمراجعة بشرية`, {
           description: "تم تفعيل قاعدة المراجعة بناءً على عتبات الثقة أو الإنتروبيا.",
         });
       } else {
-        toast.success("اكتمل التحليل التجريبي بنجاح", {
+        toast.success(`${prefix} بنجاح`, {
           description: "لم تُفعّل قاعدة المراجعة التجريبية؛ تبقى النتيجة أكاديمية فقط.",
         });
       }
