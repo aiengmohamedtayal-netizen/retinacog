@@ -47,7 +47,8 @@ cp apps/api/.env.example apps/api/.env
 cp apps/web/.env.example apps/web/.env
 #   edit apps/web/.env -> VITE_ANALYSIS_MODE=http   (default "mock" = demo data only)
 
-# 3. get the model (not in Git) -> apps/api/model/best_model.pth   (see "Model" below)
+# 3. download the model from the GitHub Release (not in Git history)
+python apps/api/scripts/download_model.py
 # 4. verify it
 (cd apps/api && uv run python scripts/verify_model.py)
 
@@ -75,18 +76,29 @@ pnpm dev
 </details>
 
 ## Model
-The checkpoint (`best_model.pth`, 41,720,277 bytes) is **not in Git**. It is kept on Google Drive:
-<https://drive.google.com/file/d/1ktKGEJW9Ixr8sac28XXm9TT5XdunZwxf/view>
+The checkpoint (`best_model.pth`, 41,720,277 bytes, SHA-256
+`fb31649387dcaf56cad9d8a9f007febcc786e24a299d8714fd3e78ae680cce0a`) is **not in Git history**.
+It is published as an asset of the
+[v1.0.0-demo GitHub Release](https://github.com/aiengmohamedtayal-netizen/retinacog/releases/tag/v1.0.0-demo).
 
-1. Download it manually and place it at `apps/api/model/best_model.pth` (**mandatory fallback, always works**).
-2. Verify: `cd apps/api && uv run python scripts/verify_model.py` (size + SHA-256
-   `fb31649387dcaf56cad9d8a9f007febcc786e24a299d8714fd3e78ae680cce0a`).
-3. Optional scripted download from a direct URL you control:
-   `RETINACOG_MODEL_URL=<direct-url> uv run python scripts/download_model.py`
-   (temp file → size + SHA check → atomic rename). Google Drive "view" links are **not** direct links;
-   automated Drive download is **not** claimed to work.
+1. Scripted download + verification (standard-library Python only):
+   `python apps/api/scripts/download_model.py`
+   (streams to a temp file → exact size + SHA-256 check → atomic rename to
+   `apps/api/model/best_model.pth`).
+2. Verify the installed checkpoint:
+   `cd apps/api && uv run python scripts/verify_model.py`.
+3. Manual fallback (always works): download
+   [best_model.pth](https://github.com/aiengmohamedtayal-netizen/retinacog/releases/download/v1.0.0-demo/best_model.pth)
+   from the Releases page, place it at `apps/api/model/best_model.pth`, then run
+   `verify_model.py` as above.
 
-Full guide: [docs/handoff/MODEL_SETUP.md](docs/handoff/MODEL_SETUP.md).
+Windows users can instead download the ready-made
+[RetinaCog_Windows_Local_Demo.zip](https://github.com/aiengmohamedtayal-netizen/retinacog/releases/download/v1.0.0-demo/RetinaCog_Windows_Local_Demo.zip)
+from the same release (code + model + setup/start scripts).
+
+Academic experimental use only; **not clinically validated** — external IDRiD accuracy
+is 0.4535 (strong domain shift). Full guide: [models/MODEL_RETRIEVAL.md](models/MODEL_RETRIEVAL.md)
+and [docs/handoff/MODEL_SETUP.md](docs/handoff/MODEL_SETUP.md).
 
 ## Docker
 ```bash

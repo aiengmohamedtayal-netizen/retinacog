@@ -1,0 +1,54 @@
+{
+    "canonical_registry": "ml/model_registry.json",
+    "models": [
+        {
+            "architecture": "EfficientNet-B0",
+            "best_epoch": 19,
+            "calibration": {
+                "method": "temperature_scaling",
+                "temperature": 0.9135
+            },
+            "checksum_file": "models/checksums.sha256",
+            "classes": [
+                "No_DR",
+                "Mild",
+                "Moderate",
+                "Severe",
+                "Proliferate_DR"
+            ],
+            "download_url": "https://github.com/aiengmohamedtayal-netizen/retinacog/releases/download/v1.0.0-demo/best_model.pth",
+            "explainability": {
+                "method": "Grad-CAM",
+                "target_layer": "features[-1]"
+            },
+            "file_name": "best_model.pth",
+            "id": "retinacog-efficientnet-b0-stage-b-e19",
+            "input_shape": [
+                3,
+                224,
+                224
+            ],
+            "intended_use": "Academic experimental use only. Not clinically validated.",
+            "local_path": "apps/api/model/best_model.pth",
+            "metadata": "models/MODEL_METADATA.json",
+            "metrics": {
+                "external_idrid_accuracy": 0.4535,
+                "internal_aptos_accuracy": 0.7678,
+                "internal_aptos_correct": 400,
+                "internal_aptos_total": 521
+            },
+            "num_classes": 5,
+            "release_tag": "v1.0.0-demo",
+            "release_url": "https://github.com/aiengmohamedtayal-netizen/retinacog/releases/tag/v1.0.0-demo",
+            "review_policy": {
+                "max_normalized_entropy": 0.45,
+                "min_confidence": 0.4
+            },
+            "sha256": "fb31649387dcaf56cad9d8a9f007febcc786e24a299d8714fd3e78ae680cce0a",
+            "size_bytes": 41720277,
+            "stage": "stage_b_fine_tuning",
+            "storage": "GitHub Release asset (not tracked in Git history)"
+        }
+    ],
+    "registry_version": 1
+}
