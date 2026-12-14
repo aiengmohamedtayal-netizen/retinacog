@@ -8,6 +8,13 @@ import {
 
 describe("resolveAnalysisMode", () => {
   it("prioritizes VITE_ANALYSIS_MODE=http|mock and supports legacy VITE_DATA_MODE", () => {
+    // Passing undefined triggers the parameter defaults, which read
+    // import.meta.env. Stub those to "absent" so this test verifies the
+    // priority logic itself instead of assuming ambient env values.
+    // Restored by vi.unstubAllEnvs() in the shared test setup.
+    vi.stubEnv("VITE_ANALYSIS_MODE", "");
+    vi.stubEnv("VITE_DATA_MODE", "");
+
     expect(resolveAnalysisMode("http", undefined)).toBe("http");
     expect(resolveAnalysisMode("mock", "api")).toBe("mock");
     expect(resolveAnalysisMode(undefined, "api")).toBe("http");
@@ -131,13 +138,76 @@ describe("ApiClient & HttpAnalysisService", () => {
     ).toThrowError(ApiClientError);
   });
 
-  it("supports caller AbortSignal cancellation", async () => {
-    const controller = new AbortController();
-    controller.abort();
+  it("cancels caller-aborted requests without surfacing an API failure", async () => {
+    // Behavior-faithful fetch stub: like the Fetch spec, the request stays in
+    // flight until the signal passed to fetch aborts, then rejects with that
+    // signal's abort reason. The real fetch is intentionally not used here:
+    // in this jsdom environment it belongs to a different realm (Node/undici)
+    // than the AbortSignal, a combination that cannot occur in a browser, so
+    // asserting on its error type would test the environment, not the client.
+    const signalsSeenByFetch: AbortSignal[] = [];
+    const fetchMock = vi.fn((_input: RequestInfo | URL, init?: RequestInit) => {
+      const signal = init?.signal as AbortSignal;
+      signalsSeenByFetch.push(signal);
+      if (signal.aborted) {
+        return Promise.reject(signal.reason);
+      }
+      return new Promise<Response>((_resolve, reject) => {
+        signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+      });
+    });
+    globalThis.fetch = fetchMock as typeof fetch;
 
     const client = new ApiClient("http://localhost:8000");
-    await expect(client.request("/api/v1/model", { signal: controller.signal })).rejects.toMatchObject({
-      code: "REQUEST_ABORTED",
-    });
+
+    // In-flight cancellation: abort after the request has started.
+    const controller = new AbortController();
+    const removeListenerSpy = vi.spyOn(controller.signal, "removeEventListener");
+    let result: unknown;
+    const request = client
+      .request("/api/v1/model", { signal: controller.signal })
+      .then((value) => {
+        result = value;
+      });
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(signalsSeenByFetch[0]?.aborted).toBe(false);
+
+    controller.abort();
+    expect(controller.signal.aborted).toBe(true);
+
+    const rejection: unknown = await request.catch((error: unknown) => error);
+
+    // Cancellation is reported as cancellation, not as a normal API failure,
+    // and no result is produced for the cancelled request.
+    expect(rejection).toBeInstanceOf(ApiClientError);
+    expect((rejection as ApiClientError).code).toBe("REQUEST_ABORTED");
+    expect((rejection as ApiClientError).code).not.toBe("NETWORK_UNAVAILABLE");
+    expect(result).toBeUndefined();
+    // The signal handed to fetch was actually aborted: the underlying request
+    // was cancelled, not merely abandoned by the caller.
+    expect(signalsSeenByFetch[0]?.aborted).toBe(true);
+    // The client detached its abort listener after settling (no leak) and did
+    // not retry the cancelled request.
+    expect(removeListenerSpy).toHaveBeenCalledWith("abort", expect.any(Function));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    // Pre-aborted signal: same cancellation behavior, still no result.
+    const preAborted = new AbortController();
+    preAborted.abort();
+    let preAbortedResult: unknown;
+    const preAbortedRejection: unknown = await client
+      .request("/api/v1/model", { signal: preAborted.signal })
+      .then((value) => {
+        preAbortedResult = value;
+        return undefined;
+      })
+      .catch((error: unknown) => error);
+
+    expect(preAbortedRejection).toBeInstanceOf(ApiClientError);
+    expect((preAbortedRejection as ApiClientError).code).toBe("REQUEST_ABORTED");
+    expect(preAbortedResult).toBeUndefined();
+    expect(signalsSeenByFetch[1]?.aborted).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });
