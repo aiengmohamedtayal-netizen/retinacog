@@ -1,0 +1,15 @@
+{
+  "name": "retinacog",
+  "private": true,
+  "version": "0.6.0",
+  "description": "RetinaCog — Experimental Academic Retinal Fundus Analysis Platform (AI315 — Computational Cognitive Science)",
+  "scripts": {
+    "dev": "pnpm --filter @retinacog/web dev",
+    "build": "pnpm --filter @retinacog/web build",
+    "preview": "pnpm --filter @retinacog/web preview",
+    "typecheck": "pnpm --filter @retinacog/web typecheck",
+    "lint": "pnpm --filter @retinacog/web lint",
+    "test": "pnpm --filter @retinacog/web test",
+    "test:e2e": "pnpm --filter @retinacog/web test:e2e"
+  }
+}

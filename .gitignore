@@ -1,0 +1,36 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+
+# Datasets, model checkpoints, and uploaded patient/test images (never commit)
+datasets/
+data/
+uploads/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.safetensors
+*.pkl
+
+# Test, lint, and tool caches
+coverage/
+playwright-report/
+test-results/
+.vite/
+.cache/
+.eslintcache
+.turbo/
+*.log
+.DS_Store
